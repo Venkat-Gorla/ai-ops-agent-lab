@@ -1,0 +1,29 @@
+[
+  {
+    "PK": "SERVICE#payment-api",
+    "SK": "METADATA",
+    "entity_type": "SERVICE",
+    "service_id": "payment-api",
+    "service_name": "Payment API",
+    "description": "Handles payment processing",
+    "owner_team": "payments-platform"
+  },
+  {
+    "PK": "SERVICE#order-api",
+    "SK": "METADATA",
+    "entity_type": "SERVICE",
+    "service_id": "order-api",
+    "service_name": "Order API",
+    "description": "Handles order creation and management",
+    "owner_team": "commerce-platform"
+  },
+  {
+    "PK": "SERVICE#notification-api",
+    "SK": "METADATA",
+    "entity_type": "SERVICE",
+    "service_id": "notification-api",
+    "service_name": "Notification API",
+    "description": "Handles customer notifications",
+    "owner_team": "messaging-platform"
+  }
+]
