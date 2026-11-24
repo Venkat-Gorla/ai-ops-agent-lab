@@ -1,0 +1,134 @@
+[
+  {
+    "PK": "SERVICE#payment-api",
+    "SK": "DEPLOYMENT#<ULID_D01>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D01>",
+    "occurred_at": "2026-11-24T09:45:00Z",
+    "version": "v2.4.1",
+    "environment": "PRODUCTION",
+    "status": "SUCCEEDED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#payment-api",
+    "SK": "DEPLOYMENT#<ULID_D02>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D02>",
+    "occurred_at": "2026-11-24T07:00:00Z",
+    "version": "v2.4.0",
+    "environment": "PRODUCTION",
+    "status": "SUCCEEDED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#payment-api",
+    "SK": "DEPLOYMENT#<ULID_D03>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D03>",
+    "occurred_at": "2026-11-24T03:30:00Z",
+    "version": "v2.3.9",
+    "environment": "PRODUCTION",
+    "status": "FAILED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#payment-api",
+    "SK": "DEPLOYMENT#<ULID_D04>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D04>",
+    "occurred_at": "2026-11-24T01:00:00Z",
+    "version": "v2.3.8",
+    "environment": "PRODUCTION",
+    "status": "SUCCEEDED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#order-api",
+    "SK": "DEPLOYMENT#<ULID_D05>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D05>",
+    "occurred_at": "2026-11-24T10:00:00Z",
+    "version": "v3.1.2",
+    "environment": "PRODUCTION",
+    "status": "SUCCEEDED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#order-api",
+    "SK": "DEPLOYMENT#<ULID_D06>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D06>",
+    "occurred_at": "2026-11-24T06:50:00Z",
+    "version": "v3.1.1",
+    "environment": "PRODUCTION",
+    "status": "FAILED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#order-api",
+    "SK": "DEPLOYMENT#<ULID_D07>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D07>",
+    "occurred_at": "2026-11-24T04:30:00Z",
+    "version": "v3.1.0",
+    "environment": "PRODUCTION",
+    "status": "SUCCEEDED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#order-api",
+    "SK": "DEPLOYMENT#<ULID_D08>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D08>",
+    "occurred_at": "2026-11-24T00:45:00Z",
+    "version": "v3.0.9",
+    "environment": "PRODUCTION",
+    "status": "SUCCEEDED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#notification-api",
+    "SK": "DEPLOYMENT#<ULID_D09>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D09>",
+    "occurred_at": "2026-11-24T09:30:00Z",
+    "version": "v1.8.0",
+    "environment": "PRODUCTION",
+    "status": "SUCCEEDED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#notification-api",
+    "SK": "DEPLOYMENT#<ULID_D10>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D10>",
+    "occurred_at": "2026-11-24T06:00:00Z",
+    "version": "v1.7.9",
+    "environment": "PRODUCTION",
+    "status": "SUCCEEDED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#notification-api",
+    "SK": "DEPLOYMENT#<ULID_D11>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D11>",
+    "occurred_at": "2026-11-24T03:00:00Z",
+    "version": "v1.7.8",
+    "environment": "PRODUCTION",
+    "status": "FAILED",
+    "deployed_by": "release-pipeline"
+  },
+  {
+    "PK": "SERVICE#notification-api",
+    "SK": "DEPLOYMENT#<ULID_D12>",
+    "entity_type": "DEPLOYMENT",
+    "deployment_id": "<ULID_D12>",
+    "occurred_at": "2026-11-24T00:30:00Z",
+    "version": "v1.7.7",
+    "environment": "PRODUCTION",
+    "status": "SUCCEEDED",
+    "deployed_by": "release-pipeline"
+  }
+]
