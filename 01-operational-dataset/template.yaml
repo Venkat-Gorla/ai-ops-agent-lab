@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: AI Ops Agent Lab 01 - Operational Dataset
+
+Parameters:
+  ProjectPrefix:
+    Type: String
+    Default: ai-ops-agent-lab
+
+Resources:
+  OperationalDatasetTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${ProjectPrefix}-operational-dataset"
+      BillingMode: PAY_PER_REQUEST
+
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+        - AttributeName: severity_status
+          AttributeType: S
+
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+
+      GlobalSecondaryIndexes:
+        - IndexName: SeverityStatusIndex
+          KeySchema:
+            - AttributeName: severity_status
+              KeyType: HASH
+            - AttributeName: SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+Outputs:
+  OperationalDatasetTableName:
+    Description: Operational dataset DynamoDB table name
+    Value: !Ref OperationalDatasetTable
