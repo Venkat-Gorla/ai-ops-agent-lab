@@ -1,5 +1,11 @@
+from pathlib import Path
+import json
 from datetime import datetime
 import ulid
+import boto3
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+TABLE_NAME = "ai-ops-agent-lab-operational-dataset"
 
 
 def generate_ulid(timestamp: datetime, sequence: int) -> str:
@@ -27,3 +33,38 @@ def build_record(record: dict, sequence: int) -> dict:
     record[f"{entity_type.lower()}_id"] = record_id
 
     return record
+
+
+def load_records(
+    filepath: Path,
+    records: list[dict],
+    sequence: int
+) -> int:
+    """
+    Load JSON records and append DynamoDB-ready records to the shared list.
+    """
+    with open(filepath, encoding="utf-8") as file:
+        source_records = json.load(file)
+
+    for record in source_records:
+        records.append(build_record(record, sequence))
+        sequence += 1
+
+    return sequence
+
+
+def write_records(table_name: str, records: list[dict]) -> None:
+    dynamodb = boto3.resource("dynamodb")
+    table = dynamodb.Table(table_name)
+
+    with table.batch_writer() as batch:
+        for record in records:
+            batch.put_item(Item=record)
+
+
+def main():
+    records = []
+    sequence = 0
+
+    sequence = load_records(DATA_DIR / "incidents.json", records, sequence)
+    sequence = load_records(DATA_DIR / "deployments.json", records, sequence)
