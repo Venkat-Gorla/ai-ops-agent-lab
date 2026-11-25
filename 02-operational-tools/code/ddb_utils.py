@@ -30,3 +30,18 @@ def get_latest_incident(table, service_id: str) -> dict | None:
 
     items = response.get("Items", [])
     return items[0] if items else None
+
+
+def get_deployments(table, service_id: str) -> list[dict]:
+    """
+    Retrieve deployments for a service, newest first.
+    """
+    response = table.query(
+        KeyConditionExpression=(
+            Key("PK").eq(f"SERVICE#{service_id}")
+            & Key("SK").begins_with("DEPLOYMENT#")
+        ),
+        ScanIndexForward=False,
+    )
+
+    return response.get("Items", [])
