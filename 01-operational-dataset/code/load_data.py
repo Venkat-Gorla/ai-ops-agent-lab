@@ -1,3 +1,7 @@
+"""
+uv run code/load_data.py
+"""
+
 from pathlib import Path
 import json
 from datetime import datetime
@@ -66,5 +70,22 @@ def main():
     records = []
     sequence = 0
 
+    with open(DATA_DIR / "services.json", encoding="utf-8") as file:
+        records.extend(json.load(file))
+
     sequence = load_records(DATA_DIR / "incidents.json", records, sequence)
     sequence = load_records(DATA_DIR / "deployments.json", records, sequence)
+
+    assert len(records) == 27
+    assert sequence == 24
+
+    print(f"Prepared {len(records)} records.")
+    print(f"Final sequence: {sequence}")
+
+    write_records(TABLE_NAME, records)
+
+    print(f"Successfully submitted {len(records)} records to DynamoDB.")
+
+
+if __name__ == "__main__":
+    main()
