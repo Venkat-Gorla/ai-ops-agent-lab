@@ -6,7 +6,7 @@ import boto3
 from ddb_utils import (
     get_service,
     get_latest_incident,
-    get_deployments,
+    get_deployments_before_incident,
 )
 from output import (
     print_service,
@@ -29,8 +29,13 @@ def main() -> None:
     print_incident(incident)
 
     print("\n" + "-" * 40)
-    deployments = get_deployments(table, "payment-api")
-    print_deployments(deployments)
+    if incident:
+        deployments = get_deployments_before_incident(
+            table,
+            "payment-api",
+            incident["occurred_at"],
+        )
+        print_deployments(deployments)
 
 
 if __name__ == "__main__":
