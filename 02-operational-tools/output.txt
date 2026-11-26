@@ -1,0 +1,22 @@
+> uv run code/main.py
+Service: Payment API
+Service ID: payment-api
+Owner Team: payments-platform
+Description: Handles payment processing
+
+----------------------------------------
+Incident ID: 01M86GTE500000000000000001
+Title: Payment API elevated errors
+Severity: CRITICAL
+Status: OPEN
+Occurred At: 2026-11-24T10:15:00Z
+Description: Elevated HTTP 5xx responses
+
+----------------------------------------
+Deployment ID: 01M86F3GB0000000000000000C
+Version: v2.4.1
+Environment: PRODUCTION
+Status: SUCCEEDED
+Occurred At: 2026-11-24T09:45:00Z
+Deployed By: release-pipeline
+
