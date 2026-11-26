@@ -16,17 +16,17 @@ def get_service(table, service_id: str) -> dict | None:
     return response.get("Item")
 
 
-def get_latest_incident(table, service_id: str) -> dict | None:
+def get_latest_open_incident(table, service_id: str) -> dict | None:
     """
-    Retrieve the latest incident for a service.
+    Retrieve the latest open incident for a service.
     """
     response = table.query(
         KeyConditionExpression=(
             Key("PK").eq(f"SERVICE#{service_id}")
             & Key("SK").begins_with("INCIDENT#")
         ),
+        FilterExpression=Attr("status").eq("OPEN"),
         ScanIndexForward=False,
-        Limit=1,
     )
 
     items = response.get("Items", [])

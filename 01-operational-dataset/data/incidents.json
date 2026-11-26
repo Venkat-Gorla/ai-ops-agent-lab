@@ -5,23 +5,23 @@
     "entity_type": "INCIDENT",
     "incident_id": "<ULID_I01>",
     "occurred_at": "2026-11-24T10:30:00Z",
-    "severity": "CRITICAL",
-    "status": "OPEN",
-    "title": "Payment API elevated errors",
-    "description": "Elevated HTTP 5xx responses",
-    "severity_status": "SEVERITY#CRITICAL#STATUS#OPEN"
+    "severity": "HIGH",
+    "status": "CLOSED",
+    "title": "Payment processing latency",
+    "description": "Increased payment processing latency",
+    "severity_status": "SEVERITY#HIGH#STATUS#CLOSED"
   },
   {
     "PK": "SERVICE#payment-api",
     "SK": "INCIDENT#<ULID_I02>",
     "entity_type": "INCIDENT",
     "incident_id": "<ULID_I02>",
-    "occurred_at": "2026-11-24T08:15:00Z",
-    "severity": "HIGH",
-    "status": "CLOSED",
-    "title": "Payment processing latency",
-    "description": "Increased payment processing latency",
-    "severity_status": "SEVERITY#HIGH#STATUS#CLOSED"
+    "occurred_at": "2026-11-24T10:15:00Z",
+    "severity": "CRITICAL",
+    "status": "OPEN",
+    "title": "Payment API elevated errors",
+    "description": "Elevated HTTP 5xx responses",
+    "severity_status": "SEVERITY#CRITICAL#STATUS#OPEN"
   },
   {
     "PK": "SERVICE#payment-api",

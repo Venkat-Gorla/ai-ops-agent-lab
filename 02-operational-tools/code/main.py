@@ -5,7 +5,7 @@ uv run code/main.py
 import boto3
 from ddb_utils import (
     get_service,
-    get_latest_incident,
+    get_latest_open_incident,
     get_deployments_before_incident,
 )
 from output import (
@@ -25,7 +25,7 @@ def main() -> None:
     print_service(service)
 
     print("\n" + "-" * 40)
-    incident = get_latest_incident(table, "payment-api")
+    incident = get_latest_open_incident(table, "payment-api")
     print_incident(incident)
 
     print("\n" + "-" * 40)
