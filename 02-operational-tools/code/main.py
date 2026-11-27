@@ -3,7 +3,7 @@ uv run code/main.py
 """
 
 import boto3
-from ddb_utils import (
+from agent_core.ddb_utils import (
     get_service,
     get_latest_open_incident,
     get_deployments_before_incident,

@@ -5,5 +5,9 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "agent-core",
     "boto3>=1.44.11",
 ]
+
+[tool.uv.sources]
+agent-core = { path = "../core", editable = true }

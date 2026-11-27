@@ -7,11 +7,20 @@ name = "02-operational-tools"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "agent-core" },
     { name = "boto3" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "boto3", specifier = ">=1.44.11" }]
+requires-dist = [
+    { name = "agent-core", editable = "../core" },
+    { name = "boto3", specifier = ">=1.44.11" },
+]
+
+[[package]]
+name = "agent-core"
+version = "0.1.0"
+source = { editable = "../core" }
 
 [[package]]
 name = "boto3"
