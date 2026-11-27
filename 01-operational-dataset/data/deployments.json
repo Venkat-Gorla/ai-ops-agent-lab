@@ -30,6 +30,8 @@
     "version": "v2.3.9",
     "environment": "PRODUCTION",
     "status": "FAILED",
+    "rollback_status": "COMPLETED",
+    "side_effects": "NONE",
     "deployed_by": "release-pipeline"
   },
   {
@@ -63,6 +65,8 @@
     "version": "v3.1.1",
     "environment": "PRODUCTION",
     "status": "FAILED",
+    "rollback_status": "COMPLETED",
+    "side_effects": "NONE",
     "deployed_by": "release-pipeline"
   },
   {
@@ -118,6 +122,8 @@
     "version": "v1.7.8",
     "environment": "PRODUCTION",
     "status": "FAILED",
+    "rollback_status": "COMPLETED",
+    "side_effects": "NONE",
     "deployed_by": "release-pipeline"
   },
   {
