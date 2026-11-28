@@ -9,15 +9,17 @@ from tools import (
 TABLE_NAME = "ai-ops-agent-lab-operational-dataset"
 MODEL_ID = "apac.amazon.nova-lite-v1:0"
 
-dynamodb = boto3.resource("dynamodb")
-table = dynamodb.Table(TABLE_NAME)
-
-lookup_service = create_lookup_service_tool(table)
-lookup_latest_open_incident = create_lookup_latest_open_incident_tool(table)
-lookup_deployments = create_lookup_deployments_tool(table)
-
 
 def create_agent():
+    dynamodb = boto3.resource("dynamodb")
+    table = dynamodb.Table(TABLE_NAME)
+
+    lookup_service = create_lookup_service_tool(table)
+    lookup_latest_open_incident = create_lookup_latest_open_incident_tool(
+        table
+    )
+    lookup_deployments = create_lookup_deployments_tool(table)
+
     return Agent(
         model=MODEL_ID,
         tools=[
