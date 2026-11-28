@@ -1,0 +1,10 @@
+[project]
+name = "04-agentcore-runtime"
+version = "0.1.0"
+description = "Deploy a Strands agent using Amazon Bedrock AgentCore Runtime"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "bedrock-agentcore>=1.28.0",
+    "strands-agents>=1.68.0",
+]
