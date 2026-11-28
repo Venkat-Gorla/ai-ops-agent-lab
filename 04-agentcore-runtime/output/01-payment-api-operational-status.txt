@@ -1,0 +1,34 @@
+Note: curl command and the raw response formatted for readability.
+
+curl -X POST http://localhost:8080/invocations -H "Content-Type: application/json" 
+  -d "{\"prompt\":\"Investigate the current operational status of the payment-api 
+     service. Provide relevant findings.\"}"
+
+{
+  "response": "
+    <thinking>
+      I have retrieved the deployment history for the payment-api service. There have been 
+      several recent deployments, including one that failed and was rolled back. The most recent 
+      successful deployment was version v2.4.1, which occurred on 2026-11-24 at 09:45 UTC. 
+      The critical incident that is currently open occurred shortly after this deployment. Given 
+      this information, it seems likely that the critical incident is related to the most recent 
+      deployment. I will summarize this information for the User.
+    </thinking>
+
+Hi there, here is what I found regarding the operational status of the payment-api service:
+
+- **Service Metadata**: The Payment API service is responsible for handling payment processing 
+  and is owned by the payments-platform team.
+- **Latest Open Incident**: There is a critical open incident titled \"Payment API elevated errors\" 
+  with elevated HTTP 5xx responses. This incident occurred on 2026-11-24 at 10:15 UTC and is 
+  currently open.
+- **Deployment History**: The most recent successful deployment was version v2.4.1, which occurred 
+  on 2026-11-24 at 09:45 UTC. There was also a failed deployment of version v2.3.9 that was 
+  rolled back on the same day at 03:30 UTC.
+
+It seems likely that the critical incident is related to the most recent deployment. Further 
+investigation by the relevant team would be required to determine the exact cause and 
+resolve the issue.
+"
+}
+
