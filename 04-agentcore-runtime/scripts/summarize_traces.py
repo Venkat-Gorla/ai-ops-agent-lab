@@ -9,6 +9,18 @@ from pathlib import Path
 TRACE_DIR = Path("agentcore/.cli/traces/otlp")
 
 
+def get_trace_file() -> Path | None:
+    if len(sys.argv) > 1:
+        return Path(sys.argv[1])
+
+    files = sorted(
+        TRACE_DIR.glob("*.otlp.jsonl"),
+        key=lambda path: path.stat().st_mtime,
+    )
+
+    return files[-1] if files else None
+
+
 def load_spans(path: Path) -> list[dict]:
     spans = []
 
@@ -23,29 +35,13 @@ def load_spans(path: Path) -> list[dict]:
     return spans
 
 
-def main() -> None:
-    if len(sys.argv) > 1:
-        path = Path(sys.argv[1])
-    else:
-        files = sorted(
-            TRACE_DIR.glob("*.otlp.jsonl"),
-            key=lambda p: p.stat().st_mtime,
-        )
+def display_trace_summary(path: Path, spans: list[dict]) -> None:
+    print(f"\nTrace file: {path.name}")
 
-        if not files:
-            print("No trace files found.")
-            return
-
-        path = files[-1]
-
-    if not path.is_file():
-        print(f"Trace file not found: {path}")
+    if not spans:
+        print("No spans found in trace file.")
         return
 
-    spans = load_spans(path)
-    spans.sort(key=lambda span: int(span["startTimeUnixNano"]))
-
-    print(f"\nTrace file: {path.name}")
     print(f"Total spans: {len(spans)}\n")
 
     print(f"{'SPAN':<48} {'DURATION':>10} {'SPAN ID':<12} {'PARENT ID'}")
@@ -65,6 +61,23 @@ def main() -> None:
             f"{span_id[:10]:<12} "
             f"{parent_id[:10] or '-'}"
         )
+
+
+def main() -> None:
+    path = get_trace_file()
+
+    if path is None:
+        print("No trace files found.")
+        return
+
+    if not path.is_file():
+        print(f"Trace file not found: {path}")
+        return
+
+    spans = load_spans(path)
+    spans.sort(key=lambda span: int(span["startTimeUnixNano"]))
+
+    display_trace_summary(path, spans)
 
 
 if __name__ == "__main__":
