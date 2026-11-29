@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 TRACE_DIR = Path("agentcore/.cli/traces/otlp")
+NANOSECONDS_PER_MILLISECOND = 1_000_000
 
 
 def get_trace_file() -> Path | None:
@@ -35,6 +36,47 @@ def load_spans(path: Path) -> list[dict]:
     return spans
 
 
+def build_span_tree(spans: list[dict]) -> list[dict]:
+    span_map = {span["spanId"]: {**span, "children": []} for span in spans}
+    roots = []
+
+    for span in span_map.values():
+        parent_id = span.get("parentSpanId")
+
+        if parent_id in span_map:
+            span_map[parent_id]["children"].append(span)
+        else:
+            roots.append(span)
+
+    for span in span_map.values():
+        span["children"].sort(key=lambda item: int(item["startTimeUnixNano"]))
+
+    roots.sort(key=lambda item: int(item["startTimeUnixNano"]))
+
+    return roots
+
+
+def display_span(span: dict, depth: int = 0) -> None:
+    start = int(span["startTimeUnixNano"])
+    end = int(span["endTimeUnixNano"])
+    duration_ms = (end - start) / NANOSECONDS_PER_MILLISECOND
+
+    span_id = span.get("spanId", "")
+    parent_id = span.get("parentSpanId", "")
+
+    name = f"{'    ' * depth}{span.get('name', 'unknown')}"[:47]
+
+    print(
+        f"{name:<48} "
+        f"{duration_ms:>8.2f} ms "
+        f"{span_id[:10]:<12} "
+        f"{parent_id[:10] or '-'}"
+    )
+
+    for child in span["children"]:
+        display_span(child, depth + 1)
+
+
 def display_trace_summary(path: Path, spans: list[dict]) -> None:
     print(f"\nTrace file: {path.name}")
 
@@ -47,20 +89,8 @@ def display_trace_summary(path: Path, spans: list[dict]) -> None:
     print(f"{'SPAN':<48} {'DURATION':>10} {'SPAN ID':<12} {'PARENT ID'}")
     print("-" * 95)
 
-    for span in spans:
-        start = int(span["startTimeUnixNano"])
-        end = int(span["endTimeUnixNano"])
-        duration_ms = (end - start) / 1_000_000
-
-        span_id = span.get("spanId", "")
-        parent_id = span.get("parentSpanId", "")
-
-        print(
-            f"{span.get('name', 'unknown')[:47]:<48} "
-            f"{duration_ms:>8.2f} ms "
-            f"{span_id[:10]:<12} "
-            f"{parent_id[:10] or '-'}"
-        )
+    for root in build_span_tree(spans):
+        display_span(root)
 
 
 def main() -> None:
