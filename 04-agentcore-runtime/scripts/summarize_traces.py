@@ -64,10 +64,10 @@ def display_span(span: dict, depth: int = 0) -> None:
     span_id = span.get("spanId", "")
     parent_id = span.get("parentSpanId", "")
 
-    name = f"{'    ' * depth}{span.get('name', 'unknown')}"[:47]
+    name = f"{'    ' * depth}{span.get('name', 'unknown')}"[:52]
 
     print(
-        f"{name:<48} "
+        f"{name:<53} "
         f"{duration_ms:>8.2f} ms "
         f"{span_id[:10]:<12} "
         f"{parent_id[:10] or '-'}"
@@ -86,7 +86,7 @@ def display_trace_summary(path: Path, spans: list[dict]) -> None:
 
     print(f"Total spans: {len(spans)}\n")
 
-    print(f"{'SPAN':<48} {'DURATION':>10} {'SPAN ID':<12} {'PARENT ID'}")
+    print(f"{'SPAN':<53} {'DURATION':>10} {'SPAN ID':<12} {'PARENT ID'}")
     print("-" * 95)
 
     for root in build_span_tree(spans):
