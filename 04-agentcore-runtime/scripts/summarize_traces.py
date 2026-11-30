@@ -108,6 +108,29 @@ def extract_token_usage(span: dict) -> dict | None:
     return usage or None
 
 
+def aggregate_token_usage(spans: list[dict]) -> dict:
+    total_usage = {"input_tokens": 0, "output_tokens": 0}
+
+    print("\naggregate_token_usage")
+
+    for span in spans:
+        usage = extract_token_usage(span)
+        if usage:
+            print(span.get("name"), usage)
+            total_usage["input_tokens"] += usage.get("input_tokens", 0)
+            total_usage["output_tokens"] += usage.get("output_tokens", 0)
+
+    return total_usage
+
+
+def display_token_usage(spans: list[dict]) -> None:
+    total_usage = aggregate_token_usage(spans)
+
+    print("\nToken Usage Summary:")
+    print(f"Input Tokens: {total_usage['input_tokens']}")
+    print(f"Output Tokens: {total_usage['output_tokens']}")
+
+
 def main() -> None:
     path = get_trace_file()
 
@@ -121,11 +144,7 @@ def main() -> None:
 
     spans = load_spans(path)
     display_trace_summary(path, spans)
-
-    for span in spans:
-        if span.get("name", "").startswith("chat "):
-            print(f"\nSpan: {span['name']}")
-            print(extract_token_usage(span))
+    display_token_usage(spans)
 
 
 if __name__ == "__main__":
