@@ -105,8 +105,6 @@ def main() -> None:
         return
 
     spans = load_spans(path)
-    spans.sort(key=lambda span: int(span["startTimeUnixNano"]))
-
     display_trace_summary(path, spans)
 
 
