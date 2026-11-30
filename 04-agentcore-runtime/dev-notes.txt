@@ -1,0 +1,96 @@
+Lab 04 - AgentCore Runtime (local dev notes)
+=============================================
+
+Scope
+-----
+Local AgentCore Runtime setup and testing only. No AWS deployment in this
+workflow.
+
+Prerequisites
+-------------
+Node.js and npm are required by the AgentCore CLI.
+
+  node --version
+  npm --version
+
+Install / verify AgentCore CLI:
+
+  npm install -g @aws/agentcore
+  agentcore --version
+  agentcore --help
+
+
+Create the project scaffold
+---------------------------
+From the Lab 04 parent directory, create a temporary empty scaffold:
+
+  agentcore create --name AgentCoreScaffold --template empty --skip-git --skip-install
+
+Inspect the generated tree:
+
+  tree /F AgentCoreScaffold
+
+For this lab, the generated agentcore/ project configuration was moved into
+the Lab 04 root. The temporary AgentCoreScaffold directory was then removed.
+
+Add the Runtime
+---------------
+Run from the Lab 04 root:
+
+  agentcore add runtime --name ops_agent --language python --protocol HTTP
+
+The CLI creates the runtime application under:
+
+  app/ops_agent/
+
+Inspect the generated files and instructions:
+
+  tree /F app\ops_agent
+  type app\ops_agent\README.md
+
+The runtime application and its dependencies live in app/ops_agent/.
+The AgentCore project configuration lives in agentcore/agentcore.json.
+
+
+Run locally
+-----------
+From the Lab 04 root:
+
+  agentcore dev
+
+Keep this process running. The local Runtime development server listens on
+localhost:8080. The CLI also starts a local OpenTelemetry collector and writes
+trace exports under:
+
+  agentcore/.cli/traces/otlp/
+
+
+Test endpoints
+--------------
+Open another terminal.
+
+Health check:
+
+  curl http://localhost:8080/ping
+
+Invoke the agent:
+
+  curl -X POST http://localhost:8080/invocations -H "Content-Type: application/json" -d "{\"prompt\":\"Hello AgentCore\"}"
+
+Example domain prompt:
+
+  curl -X POST http://localhost:8080/invocations -H "Content-Type: application/json" -d "{\"prompt\":\"Investigate the current operational status of the payment-api service. Provide relevant findings.\"}"
+
+
+Stop local development
+---------------------
+Use Ctrl+C in the terminal running agentcore dev.
+
+
+Notes
+-----
+- agentcore dev runs the application locally; it does not deploy to AWS.
+- Local requests use the developer's configured AWS credentials for Bedrock
+  and DynamoDB access.
+- The deployed Runtime will need its own execution role and permissions.
+
