@@ -67,19 +67,24 @@ trace exports under:
 
 Test endpoints
 --------------
+Note: some commands formatted for readability.
+
 Open another terminal.
 
 Health check:
 
-  curl http://localhost:8080/ping
+curl http://localhost:8080/ping
 
 Invoke the agent:
 
-  curl -X POST http://localhost:8080/invocations -H "Content-Type: application/json" -d "{\"prompt\":\"Hello AgentCore\"}"
+curl -X POST http://localhost:8080/invocations -H "Content-Type: application/json" 
+  -d "{\"prompt\":\"Hello AgentCore\"}"
 
 Example domain prompt:
 
-  curl -X POST http://localhost:8080/invocations -H "Content-Type: application/json" -d "{\"prompt\":\"Investigate the current operational status of the payment-api service. Provide relevant findings.\"}"
+curl -X POST http://localhost:8080/invocations -H "Content-Type: application/json" 
+  -d "{\"prompt\":\"Investigate the current operational status of the payment-api 
+     service. Provide relevant findings.\"}"
 
 
 Stop local development
