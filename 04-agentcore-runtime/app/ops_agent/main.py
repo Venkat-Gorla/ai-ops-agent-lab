@@ -1,6 +1,7 @@
 """
 - Local testing
-uv run code/main.py
+From Lab 04 root:
+agentcore dev
 """
 
 from bedrock_agentcore import BedrockAgentCoreApp
