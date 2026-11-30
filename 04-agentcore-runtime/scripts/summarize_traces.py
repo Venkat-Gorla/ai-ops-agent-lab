@@ -93,6 +93,21 @@ def display_trace_summary(path: Path, spans: list[dict]) -> None:
         display_span(root)
 
 
+def extract_token_usage(span: dict) -> dict | None:
+    usage = {}
+
+    for attribute in span.get("attributes", []):
+        key = attribute.get("key")
+
+        if key == "gen_ai.usage.input_tokens":
+            usage["input_tokens"] = int(attribute["value"]["intValue"])
+
+        elif key == "gen_ai.usage.output_tokens":
+            usage["output_tokens"] = int(attribute["value"]["intValue"])
+
+    return usage or None
+
+
 def main() -> None:
     path = get_trace_file()
 
@@ -106,6 +121,11 @@ def main() -> None:
 
     spans = load_spans(path)
     display_trace_summary(path, spans)
+
+    for span in spans:
+        if span.get("name", "").startswith("chat "):
+            print(f"\nSpan: {span['name']}")
+            print(extract_token_usage(span))
 
 
 if __name__ == "__main__":
