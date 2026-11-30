@@ -111,14 +111,13 @@ def extract_token_usage(span: dict) -> dict | None:
 def aggregate_token_usage(spans: list[dict]) -> dict:
     total_usage = {"input_tokens": 0, "output_tokens": 0}
 
-    print("\naggregate_token_usage")
-
     for span in spans:
-        usage = extract_token_usage(span)
-        if usage:
-            print(span.get("name"), usage)
-            total_usage["input_tokens"] += usage.get("input_tokens", 0)
-            total_usage["output_tokens"] += usage.get("output_tokens", 0)
+        if span.get("name") == "invoke_agent Strands Agents":
+            usage = extract_token_usage(span)
+
+            if usage:
+                total_usage["input_tokens"] += usage.get("input_tokens", 0)
+                total_usage["output_tokens"] += usage.get("output_tokens", 0)
 
     return total_usage
 
