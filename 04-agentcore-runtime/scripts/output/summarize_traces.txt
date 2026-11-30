@@ -1,0 +1,27 @@
+This is sample trace analysis from a local AgentCore invocation.
+
+> python scripts/summarize_traces.py
+
+Trace file: 6b0c06473c4548b3592d6f77b07a9e2e.otlp.jsonl
+Total spans: 17
+
+SPAN                                                    DURATION SPAN ID      PARENT ID
+-----------------------------------------------------------------------------------------------
+POST /invocations                                      4828.22 ms sJWKOvxj+8   -
+    invoke_agent Strands Agents                        4799.73 ms ij98SvUzFV   sJWKOvxj+8
+        execute_event_loop_cycle                       1616.42 ms 758CIBXnpM   ij98SvUzFV
+            chat                                       1323.03 ms j+wpk2+R+z   758CIBXnpM
+                chat apac.amazon.nova-lite-v1:0        1236.04 ms sDVwk9J3Pj   j+wpk2+R+z
+            execute_tool lookup_latest_open_incident    289.37 ms t9g1rl4XG2   758CIBXnpM
+                DynamoDB.Query                          274.12 ms ANgKZL4++9   t9g1rl4XG2
+            execute_tool lookup_deployments             240.75 ms qfGATiTS/l   758CIBXnpM
+                DynamoDB.Query                          228.52 ms n/OUfsuWlt   qfGATiTS/l
+        execute_event_loop_cycle                       1565.49 ms 6BIgQmVYWp   ij98SvUzFV
+            chat                                       1469.07 ms bxeHTUdIT1   6BIgQmVYWp
+                chat apac.amazon.nova-lite-v1:0        1464.70 ms uOebLgffh0   bxeHTUdIT1
+            execute_tool lookup_service                  70.50 ms yn4fOYHtNS   6BIgQmVYWp
+                DynamoDB.GetItem                         70.50 ms aE7Fn5ifen   yn4fOYHtNS
+        execute_event_loop_cycle                       1602.93 ms PNcNjjG42d   ij98SvUzFV
+            chat                                       1593.13 ms qtsRvMJsqw   PNcNjjG42d
+                chat apac.amazon.nova-lite-v1:0        1569.23 ms pA36jQa3Vr   qtsRvMJsqw
+
