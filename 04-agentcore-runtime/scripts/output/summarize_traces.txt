@@ -25,3 +25,7 @@ POST /invocations                                      4828.22 ms sJWKOvxj+8   -
             chat                                       1593.13 ms qtsRvMJsqw   PNcNjjG42d
                 chat apac.amazon.nova-lite-v1:0        1569.23 ms pA36jQa3Vr   qtsRvMJsqw
 
+Token Usage Summary:
+Input Tokens: 3830
+Output Tokens: 603
+
