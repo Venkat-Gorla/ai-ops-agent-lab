@@ -3,8 +3,7 @@ Lab 04 - AgentCore Runtime (local dev notes)
 
 Scope
 -----
-Local AgentCore Runtime setup and testing only. No AWS deployment in this
-workflow.
+Local AgentCore Runtime setup and testing only. No AWS deployment in this workflow.
 
 Prerequisites
 -------------
@@ -67,7 +66,8 @@ trace exports under:
 
 Test endpoints
 --------------
-Note: some commands formatted for readability.
+Note: the commands are separated into multi-line for readability.
+On Windows, they should be run as single line commands.
 
 Open another terminal.
 
