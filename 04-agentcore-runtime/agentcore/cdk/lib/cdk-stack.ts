@@ -28,6 +28,10 @@ export class AgentCoreStack extends Stack {
       "ai-ops-agent-lab-operational-dataset",
     );
 
-    this.application.runtime("ops_agent").grantRead(operationalTable);
+    operationalTable.grant(
+      this.application.runtime("ops_agent"),
+      "dynamodb:GetItem",
+      "dynamodb:Query",
+    );
   }
 }
