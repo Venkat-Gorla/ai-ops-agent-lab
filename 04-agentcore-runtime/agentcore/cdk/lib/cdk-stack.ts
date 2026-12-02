@@ -22,10 +22,12 @@ export class AgentCoreStack extends Stack {
       props.application,
     );
 
-    dynamodb.Table.fromTableName(
+    const operationalTable = dynamodb.Table.fromTableName(
       this,
       "OpsAgentDataset",
       "ai-ops-agent-lab-operational-dataset",
     );
+
+    this.application.runtime("ops_agent").grantRead(operationalTable);
   }
 }
