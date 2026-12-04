@@ -63,23 +63,19 @@ def format_timestamp(timestamp: int | None) -> str:
     ).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
-def main() -> None:
-    logs_client = boto3.client("logs")
-    groups = discover_log_groups(logs_client)
-
-    if not groups:
+def display_inventory(inventory: list[dict]) -> None:
+    if not inventory:
         print("No matching AgentCore log groups found.")
         return
 
-    for group in groups:
-        log_group = group["logGroupName"]
-        retention = group.get("retentionInDays")
+    for group in inventory:
+        retention = group["retention_days"]
 
-        print(f"\nLog Group: {log_group}")
+        print(f"\nLog Group: {group['log_group']}")
         print("-" * 80)
         print(f"Retention: {retention if retention else 'No expiry policy'}")
 
-        streams = discover_log_streams(logs_client, log_group)
+        streams = group["streams"]
 
         print(f"\nLog Streams ({len(streams)})")
         print(f"{'NAME':55} LAST EVENT")
@@ -92,6 +88,13 @@ def main() -> None:
             )
 
             print(f"{stream_name:55} {last_event}")
+
+
+def main() -> None:
+    logs_client = boto3.client("logs")
+
+    inventory = discover_telemetry(logs_client)
+    display_inventory(inventory)
 
 
 if __name__ == "__main__":
