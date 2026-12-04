@@ -1,5 +1,5 @@
 """
-python scripts/summarize_traces.py
+python scripts/analyze_local_traces.py
 """
 
 import json
