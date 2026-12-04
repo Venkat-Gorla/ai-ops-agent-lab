@@ -1,5 +1,5 @@
 [project]
-name = "04-agentcore-runtime"
+name = "05-agentcore-observability"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
