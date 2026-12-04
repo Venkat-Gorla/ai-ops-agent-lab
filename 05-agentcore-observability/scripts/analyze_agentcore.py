@@ -56,29 +56,26 @@ def main() -> None:
         return
 
     for group in groups:
-        name = group["logGroupName"]
+        log_group = group["logGroupName"]
         retention = group.get("retentionInDays")
-        stored_bytes = group.get("storedBytes", 0)
 
-        print(f"\nLog Group: {name}")
+        print(f"\nLog Group: {log_group}")
         print("-" * 80)
         print(f"Retention: {retention if retention else 'No expiry policy'}")
-        print(f"Stored:    {stored_bytes:,} bytes")
 
-        streams = discover_log_streams(logs_client, name)
+        streams = discover_log_streams(logs_client, log_group)
 
         print(f"\nLog Streams ({len(streams)})")
-        print(f"{'NAME':55} {'STORED BYTES':>14}  LAST EVENT")
-        print("-" * 100)
+        print(f"{'NAME':55} LAST EVENT")
+        print("-" * 80)
 
         for stream in streams:
             stream_name = stream["logStreamName"]
-            size = stream.get("storedBytes", 0)
             last_event = format_timestamp(
                 stream.get("lastEventTimestamp")
             )
 
-            print(f"{stream_name:55} {size:14,}  {last_event}")
+            print(f"{stream_name:55} {last_event}")
 
 
 if __name__ == "__main__":
