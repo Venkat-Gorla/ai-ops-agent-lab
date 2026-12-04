@@ -1,5 +1,5 @@
 {
-  "name": "AgentCoreScaffold",
+  "name": "AIOpsAgent",
   "version": 2,
   "managedBy": "CDK",
   "runtimes": [
