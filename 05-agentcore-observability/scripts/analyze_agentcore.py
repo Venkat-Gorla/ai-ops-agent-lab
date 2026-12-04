@@ -11,7 +11,7 @@ LOG_GROUP_PREFIX = (
 )
 
 
-def discover_log_groups(logs_client: object) -> list[dict]:
+def discover_log_groups(logs_client) -> list[dict]:
     paginator = logs_client.get_paginator("describe_log_groups")
     groups = []
 
@@ -23,7 +23,7 @@ def discover_log_groups(logs_client: object) -> list[dict]:
     return groups
 
 
-def discover_log_streams(logs_client: object, log_group: str) -> list[dict]:
+def discover_log_streams(logs_client, log_group: str) -> list[dict]:
     paginator = logs_client.get_paginator("describe_log_streams")
     streams = []
 
@@ -35,6 +35,22 @@ def discover_log_streams(logs_client: object, log_group: str) -> list[dict]:
         streams.extend(page.get("logStreams", []))
 
     return streams
+
+
+def discover_telemetry(logs_client) -> list[dict]:
+    groups = discover_log_groups(logs_client)
+    inventory = []
+
+    for group in groups:
+        log_group = group["logGroupName"]
+
+        inventory.append({
+            "log_group": log_group,
+            "retention_days": group.get("retentionInDays"),
+            "streams": discover_log_streams(logs_client, log_group),
+        })
+
+    return inventory
 
 
 def format_timestamp(timestamp: int | None) -> str:
