@@ -43,9 +43,9 @@
 
 ## Success Criteria
 
-| Check                                                    | Status |
-| -------------------------------------------------------- | :----: |
-| Strands agent deployed to AgentCore Runtime              |   ⬜   |
-| Existing operational tools work from the managed runtime |   ⬜   |
-| DynamoDB access configured with appropriate permissions  |   ⬜   |
-| Runtime session and execution behaviour understood       |   ⬜   |
+| Check                                                     | Status |
+| --------------------------------------------------------- | :----: |
+| Strands agent deployed and running on AgentCore Runtime   |   ✅   |
+| Operational tools integrated with the managed runtime     |   ✅   |
+| DynamoDB access secured through IAM permissions           |   ✅   |
+| Runtime telemetry and observability capabilities explored |   ✅   |
