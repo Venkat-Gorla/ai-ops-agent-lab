@@ -5,6 +5,7 @@ uv run scripts/analyze_agentcore.py
 import boto3
 from agent_core.trace_analysis import (
     group_spans_by_trace,
+    build_span_tree,
 )
 from telemetry import (
     extract_spans,
@@ -78,9 +79,19 @@ def inspect_traces(events) -> None:
     spans = extract_spans(events)
     traces = group_spans_by_trace(spans)
 
-    print(f"Traces found: {len(traces)}")
+    print(f"\nTraces found: {len(traces)}")
+
     for trace_id, trace_spans in traces.items():
-        print(f"{trace_id}: {len(trace_spans)} spans")
+        roots = build_span_tree(trace_spans)
+        assert len(roots) == 1
+
+        print(
+            f"\n{trace_id}: "
+            f"{len(trace_spans)} spans, "
+            f"{len(roots)} root(s)"
+        )
+
+        print(roots[0]["name"])
 
 
 def main() -> None:
