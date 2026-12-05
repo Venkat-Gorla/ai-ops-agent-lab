@@ -26,3 +26,11 @@ def classify_event(message: str) -> str:
         return "otel_span"
 
     return "unknown_json"
+
+
+def extract_spans(events: list[dict]) -> list[dict]:
+    return [
+        json.loads(event["message"])
+        for event in events
+        if classify_event(event.get("message", "")) == "otel_span"
+    ]

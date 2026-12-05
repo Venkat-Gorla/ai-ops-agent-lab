@@ -2,13 +2,12 @@
 uv run scripts/analyze_agentcore.py
 """
 
-import json
 import boto3
 from agent_core.trace_analysis import (
     group_spans_by_trace,
 )
 from telemetry import (
-    classify_event,
+    extract_spans,
 )
 
 LOG_GROUP_PREFIX = (
@@ -76,20 +75,10 @@ def fetch_log_events(
 
 
 def inspect_traces(events) -> None:
-    span_events = [
-        event
-        for event in events
-        if classify_event(event.get("message", "")) == "otel_span"
-    ]
-
-    spans = [
-        json.loads(event["message"])
-        for event in span_events
-    ]
-
+    spans = extract_spans(events)
     traces = group_spans_by_trace(spans)
-    print(f"Traces found: {len(traces)}")
 
+    print(f"Traces found: {len(traces)}")
     for trace_id, trace_spans in traces.items():
         print(f"{trace_id}: {len(trace_spans)} spans")
 
