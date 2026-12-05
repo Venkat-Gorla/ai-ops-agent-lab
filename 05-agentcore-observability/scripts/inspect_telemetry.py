@@ -29,28 +29,43 @@ def classify_event(message: str) -> str:
     if "_aws" in payload or "CloudWatchMetrics" in payload:
         return "cloudwatch_metrics"
 
+    if all(
+        key in payload
+        for key in ("traceId", "spanId", "name", "durationNano")
+    ):
+        return "otel_span"
+
     return "unknown_json"
 
 
 def summarize_events(events: list[dict]) -> None:
+    print(f"\nEvents fetched: {len(events)}")
+
     counts = Counter(
         classify_event(event.get("message", ""))
         for event in events
     )
 
-    print(f"Events fetched: {len(events)}")
     print("\nEvent types:")
-
     for event_type, count in counts.most_common():
         percentage = count / len(events) * 100 if events else 0
         print(f"{event_type:<22} {count:>5} ({percentage:5.1f}%)")
+
+    span_names = Counter(
+        json.loads(event["message"]).get("name", "unknown")
+        for event in events
+        if classify_event(event.get("message", "")) == "otel_span"
+    )
+
+    print("\nSpan names:")
+    for name, count in span_names.most_common():
+        print(f"{name:<35} {count:>5}")
 
 
 def main() -> None:
     logs_client = boto3.client("logs")
 
     inventory = discover_telemetry(logs_client)
-
     if not inventory:
         print("No log groups found.")
         return
@@ -73,6 +88,7 @@ def main() -> None:
         logs_client,
         group["log_group"],
         spans_stream["logStreamName"],
+        limit=100,
     )
 
     summarize_events(events)

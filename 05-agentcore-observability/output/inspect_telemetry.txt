@@ -1,0 +1,20 @@
+> uv run scripts/inspect_telemetry.py
+
+Events fetched: 64
+
+Event types:
+otel_span                 47 ( 73.4%)
+cloudwatch_metrics        17 ( 26.6%)
+
+Span names:
+chat apac.amazon.nova-lite-v1:0         9
+chat                                    9
+execute_event_loop_cycle                9
+invoke_agent Strands Agents             4
+POST /invocations                       4
+DynamoDB.GetItem                        3
+execute_tool lookup_service             3
+DynamoDB.Query                          3
+execute_tool lookup_latest_open_incident     2
+execute_tool lookup_deployments         1
+
