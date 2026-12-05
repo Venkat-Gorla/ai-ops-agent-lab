@@ -38,9 +38,7 @@ def classify_event(message: str) -> str:
     return "unknown_json"
 
 
-def summarize_events(events: list[dict]) -> None:
-    print(f"\nEvents fetched: {len(events)}")
-
+def summarize_event_types(events):
     counts = Counter(
         classify_event(event.get("message", ""))
         for event in events
@@ -51,6 +49,8 @@ def summarize_events(events: list[dict]) -> None:
         percentage = count / len(events) * 100 if events else 0
         print(f"{event_type:<22} {count:>5} ({percentage:5.1f}%)")
 
+
+def summarize_span_names(events):
     span_names = Counter(
         json.loads(event["message"]).get("name", "unknown")
         for event in events
@@ -59,7 +59,14 @@ def summarize_events(events: list[dict]) -> None:
 
     print("\nSpan names:")
     for name, count in span_names.most_common():
-        print(f"{name:<35} {count:>5}")
+        print(f"{name:<40} {count:>5}")
+
+
+def summarize_events(events: list[dict]) -> None:
+    print(f"\nEvents fetched: {len(events)}")
+
+    summarize_event_types(events)
+    summarize_span_names(events)
 
 
 def main() -> None:
