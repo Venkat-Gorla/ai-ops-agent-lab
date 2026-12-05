@@ -1,0 +1,79 @@
+> uv run scripts/analyze_agentcore.py
+
+Traces found: 4
+
+==================================================
+Trace: 6b1275db25a09add3bba8bd74fc512c0
+Total spans: 10
+
+SPAN                                                    DURATION SPAN ID      PARENT ID
+-----------------------------------------------------------------------------------------------
+POST /invocations                                      3907.19 ms 01372d46b3   de09f8585d
+    invoke_agent Strands Agents                        3903.60 ms 1e32382e88   01372d46b3
+        execute_event_loop_cycle                       3152.58 ms 2983924591   1e32382e88
+            chat                                       3123.61 ms c7f78a66b1   2983924591
+                chat apac.amazon.nova-lite-v1:0        1229.64 ms 1cbed27706   c7f78a66b1
+            execute_tool lookup_service                  26.72 ms 4db1041f4e   2983924591
+                DynamoDB.GetItem                         23.70 ms e76dddcb87   4db1041f4e
+        execute_event_loop_cycle                        749.61 ms fdea2f06b5   1e32382e88
+            chat                                        748.91 ms a56fe25b3a   fdea2f06b5
+                chat apac.amazon.nova-lite-v1:0         747.62 ms 9c547c1cf2   a56fe25b3a
+
+==================================================
+Trace: 6b1276630a7cb8105a71f5ff6015cc87
+Total spans: 10
+
+SPAN                                                    DURATION SPAN ID      PARENT ID
+-----------------------------------------------------------------------------------------------
+POST /invocations                                      1747.81 ms db8fb185b2   615d8898c3
+    invoke_agent Strands Agents                        1744.97 ms 729fb037fa   db8fb185b2
+        execute_event_loop_cycle                        941.40 ms 453859a309   729fb037fa
+            chat                                        913.79 ms 7385793126   453859a309
+                chat apac.amazon.nova-lite-v1:0         912.39 ms 25f2e30cad   7385793126
+            execute_tool lookup_service                  25.61 ms 14156f2cd0   453859a309
+                DynamoDB.GetItem                         24.58 ms 586c8929a8   14156f2cd0
+        execute_event_loop_cycle                        802.63 ms 0ed5e8c41b   729fb037fa
+            chat                                        801.87 ms 361cb946bc   0ed5e8c41b
+                chat apac.amazon.nova-lite-v1:0         800.57 ms ead388fa8e   361cb946bc
+
+==================================================
+Trace: 6b1277af75bf302f6698f0433b052b05
+Total spans: 15
+
+SPAN                                                    DURATION SPAN ID      PARENT ID
+-----------------------------------------------------------------------------------------------
+POST /invocations                                      2445.79 ms 589b650944   92f006b735
+    invoke_agent Strands Agents                        2443.35 ms 2800b13bda   589b650944
+        execute_event_loop_cycle                        717.68 ms f761328449   2800b13bda
+            chat                                        689.74 ms 4bbee1f258   f761328449
+                chat apac.amazon.nova-lite-v1:0         688.24 ms 8a2906e57c   4bbee1f258
+            execute_tool lookup_service                  25.02 ms 07aa539cab   f761328449
+                DynamoDB.GetItem                         24.18 ms 885e21aadc   07aa539cab
+        execute_event_loop_cycle                        887.34 ms 46411decfd   2800b13bda
+            chat                                        879.31 ms 2828829d82   46411decfd
+                chat apac.amazon.nova-lite-v1:0         877.89 ms c7c67a914b   2828829d82
+            execute_tool lookup_latest_open_incident      5.99 ms 63b46ad272   46411decfd
+                DynamoDB.Query                            5.05 ms 0db07d4db4   63b46ad272
+        execute_event_loop_cycle                        837.30 ms 43ede6636d   2800b13bda
+            chat                                        836.43 ms eefa0dd847   43ede6636d
+                chat apac.amazon.nova-lite-v1:0         834.33 ms 6db5da9780   eefa0dd847
+
+==================================================
+Trace: 6b1278f02bdff9bf1a2c796c4fd54fb5
+Total spans: 12
+
+SPAN                                                    DURATION SPAN ID      PARENT ID
+-----------------------------------------------------------------------------------------------
+POST /invocations                                      3236.41 ms d675ed4bf9   cdf4c730f4
+    invoke_agent Strands Agents                        3233.76 ms 191d7f8d6b   d675ed4bf9
+        execute_event_loop_cycle                       1783.45 ms dae28fd5f4   191d7f8d6b
+            chat                                       1749.97 ms 03d4040320   dae28fd5f4
+                chat apac.amazon.nova-lite-v1:0        1748.25 ms 243e2b4e69   03d4040320
+            execute_tool lookup_deployments              30.76 ms fcca530308   dae28fd5f4
+                DynamoDB.Query                           29.02 ms c63c44ebb5   fcca530308
+            execute_tool lookup_latest_open_incident     30.90 ms 4eb7b628b9   dae28fd5f4
+                DynamoDB.Query                           28.10 ms 243417b951   4eb7b628b9
+        execute_event_loop_cycle                       1449.39 ms 5a228aed2d   191d7f8d6b
+            chat                                       1448.31 ms 45349e82da   5a228aed2d
+                chat apac.amazon.nova-lite-v1:0        1446.59 ms 4efc7b7bc8   45349e82da
+
