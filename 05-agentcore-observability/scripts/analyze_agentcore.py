@@ -55,6 +55,22 @@ def discover_telemetry(logs_client) -> list[dict]:
     return inventory
 
 
+def fetch_log_events(
+    logs_client: object,
+    log_group: str,
+    stream_name: str,
+    limit: int = 5,
+) -> list[dict]:
+    response = logs_client.get_log_events(
+        logGroupName=log_group,
+        logStreamName=stream_name,
+        limit=limit,
+        startFromHead=False,
+    )
+
+    return response.get("events", [])
+
+
 def main() -> None:
     logs_client = boto3.client("logs")
 
