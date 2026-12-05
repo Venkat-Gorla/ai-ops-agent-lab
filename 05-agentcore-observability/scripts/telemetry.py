@@ -1,0 +1,28 @@
+import json
+
+
+def classify_event(message: str) -> str:
+    try:
+        payload = json.loads(message)
+    except (TypeError, json.JSONDecodeError):
+        return "non_json"
+
+    if "resourceSpans" in payload:
+        return "otlp_spans"
+
+    if "resourceMetrics" in payload:
+        return "otlp_metrics"
+
+    if "resourceLogs" in payload:
+        return "otlp_logs"
+
+    if "_aws" in payload or "CloudWatchMetrics" in payload:
+        return "cloudwatch_metrics"
+
+    if all(
+        key in payload
+        for key in ("traceId", "spanId", "name", "durationNano")
+    ):
+        return "otel_span"
+
+    return "unknown_json"

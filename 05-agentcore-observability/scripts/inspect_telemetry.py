@@ -9,36 +9,12 @@ from analyze_agentcore import (
     discover_telemetry,
     fetch_log_events,
 )
+from telemetry import (
+    classify_event,
+)
 
 
-def classify_event(message: str) -> str:
-    try:
-        payload = json.loads(message)
-    except (TypeError, json.JSONDecodeError):
-        return "non_json"
-
-    if "resourceSpans" in payload:
-        return "otlp_spans"
-
-    if "resourceMetrics" in payload:
-        return "otlp_metrics"
-
-    if "resourceLogs" in payload:
-        return "otlp_logs"
-
-    if "_aws" in payload or "CloudWatchMetrics" in payload:
-        return "cloudwatch_metrics"
-
-    if all(
-        key in payload
-        for key in ("traceId", "spanId", "name", "durationNano")
-    ):
-        return "otel_span"
-
-    return "unknown_json"
-
-
-def summarize_event_types(events):
+def summarize_event_types(events) -> None:
     counts = Counter(
         classify_event(event.get("message", ""))
         for event in events
@@ -50,7 +26,7 @@ def summarize_event_types(events):
         print(f"{event_type:<22} {count:>5} ({percentage:5.1f}%)")
 
 
-def summarize_span_names(events):
+def summarize_span_names(events) -> None:
     span_names = Counter(
         json.loads(event["message"]).get("name", "unknown")
         for event in events
