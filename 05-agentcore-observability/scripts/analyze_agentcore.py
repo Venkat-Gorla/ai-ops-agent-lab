@@ -5,10 +5,12 @@ uv run scripts/analyze_agentcore.py
 import boto3
 from agent_core.trace_analysis import (
     group_spans_by_trace,
-    build_span_tree,
 )
 from telemetry import (
     extract_spans,
+)
+from presentation import (
+    display_traces,
 )
 
 LOG_GROUP_PREFIX = (
@@ -78,20 +80,7 @@ def fetch_log_events(
 def inspect_traces(events) -> None:
     spans = extract_spans(events)
     traces = group_spans_by_trace(spans)
-
-    print(f"\nTraces found: {len(traces)}")
-
-    for trace_id, trace_spans in traces.items():
-        roots = build_span_tree(trace_spans)
-        assert len(roots) == 1
-
-        print(
-            f"\n{trace_id}: "
-            f"{len(trace_spans)} spans, "
-            f"{len(roots)} root(s)"
-        )
-
-        print(roots[0]["name"])
+    display_traces(traces)
 
 
 def main() -> None:
