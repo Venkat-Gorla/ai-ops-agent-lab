@@ -34,3 +34,14 @@ def extract_spans(events: list[dict]) -> list[dict]:
         for event in events
         if classify_event(event.get("message", "")) == "otel_span"
     ]
+
+
+def inspect_event_structure(events: list[dict]) -> None:
+    for index, event in enumerate(events, start=1):
+        try:
+            payload = json.loads(event["message"])
+            keys = list(payload.keys())
+        except (TypeError, json.JSONDecodeError):
+            keys = ["non-json message"]
+
+        print(f"Event {index}: {keys}")
