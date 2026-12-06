@@ -36,7 +36,7 @@ def extract_spans(events: list[dict]) -> list[dict]:
     ]
 
 
-def inspect_event_structure(events: list[dict]) -> None:
+def inspect_raw_event_structure(events: list[dict]) -> None:
     for index, event in enumerate(events, start=1):
         try:
             payload = json.loads(event["message"])
@@ -45,3 +45,11 @@ def inspect_event_structure(events: list[dict]) -> None:
             keys = ["non-json message"]
 
         print(f"Event {index}: {keys}")
+
+
+def extract_metric_events(events: list[dict]) -> list[dict]:
+    return [
+        json.loads(event["message"])
+        for event in events
+        if classify_event(event.get("message", "")) == "cloudwatch_metrics"
+    ]
