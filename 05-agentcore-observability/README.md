@@ -35,7 +35,9 @@
 
 ## Success Criteria
 
-- [ ] Parse and reconstruct OpenTelemetry traces.
-- [ ] Analyze model calls, tool execution and latency.
-- [ ] Examine operational metrics and failures.
-- [ ] Produce reports.
+| Check                                                             | Status |
+| ----------------------------------------------------------------- | :----: |
+| Parse OpenTelemetry span events and reconstruct trace hierarchies |   ✅   |
+| Analyze model calls, tool execution, and span latency             |   ✅   |
+| Examine operational metrics across selected services              |   ✅   |
+| Produce trace and metrics reports                                 |   ✅   |
