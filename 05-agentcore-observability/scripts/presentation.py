@@ -60,3 +60,25 @@ def display_traces(traces: dict[str, list[dict]]) -> None:
 
         for root in roots:
             display_span(root)
+
+
+def display_metrics(
+    events: list[dict],
+    metric_names: list[str],
+) -> None:
+    for name in metric_names:
+        measurements = [
+            event[name]
+            for event in events
+            if isinstance(event.get(name), dict)
+            and "Sum" in event[name]
+            and "Count" in event[name]
+        ]
+
+        if not measurements:
+            continue
+
+        total = sum(item["Sum"] for item in measurements)
+        count = sum(item["Count"] for item in measurements)
+
+        print(f"{name:<20} Sum: {total:<10,.2f}  Count: {count:g}")
