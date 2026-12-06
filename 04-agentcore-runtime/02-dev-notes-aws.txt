@@ -1,0 +1,71 @@
+- check the folder layout
+From Lab 04 root, run:
+tree agentcore\cdk /F
+
+- cdk build and validation
+cd agentcore\cdk
+type package.json
+
+- install the required dependencies:
+npm install
+
+- From the 04-agentcore-runtime project root, run:
+agentcore build
+
+- Let's inspect the CF template
+agentcore\cdk\cdk.out\AgentCore-AIOpsAgent-default.template.json
+
+- Verify the AWS CLI environment
+aws sts get-caller-identity
+aws configure get region
+
+- deployment
+agentcore deploy
+// Output snippet:
+* synthesizing CloudFormation templates
+* checking deployed workload build modes
+* enabling CloudWatch Transaction Search
+* deploying AgentCore-AIOpsAgent-default (usually takes a few minutes)
+deployed project 'AIOpsAgent' to target 'default'
+next step:
+  agentcore invoke
+
+- inspect and test AgentCore using interactive console
+agentcore status
+
+
+----------------------------------------
+Sample questions to test the agent:
+
+Note: the commands are separated into multi-line for readability.
+On Windows, they should be run as single line commands.
+
+- Service status
+{"prompt":"Show me the current status of service payment-api."}
+
+Response · 200 · application/json
+{"response": "The current status of the 'Payment API' service is not explicitly mentioned in the retrieved data. However, I found a
+critical incident for this service titled \"Payment API elevated errors\". The incident is currently open and was last updated on
+November 24, 2026, at 10:15:00 UTC. The incident description mentions \"Elevated HTTP 5xx responses\". Please note that this incident
+ could be affecting the current status of the service.\n"}
+
+complete · 453 bytes
+----------------------------------------
+
+- deployment and incident correlation:
+{"prompt":"For service payment-api, show the latest deployment, its version and status. 
+    Also check whether the open critical incident is temporally related to that deployment. 
+    Clearly distinguish facts from assumptions."}
+
+Response · 200 · application/json
+{"response": "### Facts:\n1. The latest deployment for the 'Payment API' service was version v2.4.1 and it occurred on November 24,
+2026, at 09:45:00 UTC. The deployment was successful.\n2. The open critical incident for the 'Payment API' service was last updated
+on November 24, 2026, at 10:15:00 UTC. The incident description mentions \"Elevated HTTP 5xx responses\".\n\n### Assumptions:\n1. The
+ latest deployment for the 'Payment API' service could be related to the open critical incident.\n2. The latest deployment for the
+'Payment API' service could provide information about its version and status.\n\nBased on the retrieved information, the latest
+deployment for the 'Payment API' service (version v2.4.1) occurred before the open critical incident (last updated at 10:15:00 UTC).
+Therefore, it is possible that the open critical incident is temporally related to this deployment. However, without additional
+information, I can't definitively confirm this relationship.\n"}
+
+complete · 981 bytes
+
