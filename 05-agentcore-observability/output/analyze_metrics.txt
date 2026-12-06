@@ -1,0 +1,15 @@
+> uv run scripts/analyze_metrics.py
+
+Metric events found: 17
+
+Bedrock events matched: 4
+Latency              Sum: 9,285.53    Count: 9
+InputTokens          Sum: 10,967.00   Count: 9
+OutputTokens         Sum: 1,191.00    Count: 9
+
+DynamoDB events matched: 5
+Latency              Sum: 134.63      Count: 6
+Error                Sum: 0.00        Count: 6
+Fault                Sum: 0.00        Count: 6
+Throttle             Sum: 0.00        Count: 6
+
