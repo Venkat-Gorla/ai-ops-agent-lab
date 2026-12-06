@@ -29,20 +29,11 @@ def query_metrics(
     ]
 
 
-def inspect_cw_metrics(events: list[dict]) -> None:
-    metrics = extract_metric_events(events)
-
+def inspect_bedrock_metrics(metrics) -> None:
     bedrock_events = query_metrics(
         metrics,
         {"RemoteService": "AWS::BedrockRuntime"},
     )
-
-    dynamodb_events = query_metrics(
-        metrics,
-        {"RemoteService": "AWS::DynamoDB"},
-    )
-
-    print(f"Metric events found: {len(metrics)}")
 
     print(f"\nBedrock events matched: {len(bedrock_events)}")
     display_metrics(
@@ -50,11 +41,27 @@ def inspect_cw_metrics(events: list[dict]) -> None:
         ["Latency", "InputTokens", "OutputTokens"],
     )
 
+
+def inspect_dynamodb_metrics(metrics) -> None:
+    dynamodb_events = query_metrics(
+        metrics,
+        {"RemoteService": "AWS::DynamoDB"},
+    )
+
     print(f"\nDynamoDB events matched: {len(dynamodb_events)}")
     display_metrics(
         dynamodb_events,
         ["Latency", "Error", "Fault", "Throttle"],
     )
+
+
+def inspect_cw_metrics(events: list[dict]) -> None:
+    metrics = extract_metric_events(events)
+
+    print(f"Metric events found: {len(metrics)}")
+
+    inspect_bedrock_metrics(metrics)
+    inspect_dynamodb_metrics(metrics)
 
 
 def main() -> None:
