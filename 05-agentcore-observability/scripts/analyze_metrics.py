@@ -2,7 +2,6 @@
 uv run scripts/analyze_metrics.py
 """
 
-import json
 import boto3
 from analyze_agentcore import (
     discover_telemetry,
@@ -11,36 +10,6 @@ from analyze_agentcore import (
 from telemetry import (
     extract_metric_events,
 )
-
-
-def inspect_event_structure(events: list[dict]) -> None:
-    for index, payload in enumerate(events, start=1):
-        print(f"Event {index}: {list(payload.keys())}")
-
-
-def inspect_metric_definitions(events: list[dict]) -> None:
-    for index in (0, 2):
-        if index >= len(events):
-            continue
-
-        event = events[index]
-
-        print(f"\nEvent {index + 1}")
-        print(json.dumps(event.get("_aws", {}), indent=2))
-
-
-def inspect_metric_values(events: list[dict]) -> None:
-    for index in (0, 2):
-        if index >= len(events):
-            continue
-
-        event = events[index]
-
-        print(f"\nEvent {index + 1}")
-
-        for key, value in event.items():
-            if key not in ("_aws", "Exemplars"):
-                print(f"{key}: {value}")
 
 
 def display_metric_event(index: int, payload: dict) -> None:
@@ -64,8 +33,6 @@ def inspect_cw_metrics(events: list[dict]) -> None:
     metrics = extract_metric_events(events)
     print(f"Metric events: {len(metrics)}")
 
-    # for index in (0, 2):
-    #     display_metric_event(index + 1, metrics[index])
     for index, payload in enumerate(metrics, start=1):
         display_metric_event(index, payload)
 
