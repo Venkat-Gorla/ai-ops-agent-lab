@@ -12,7 +12,10 @@ npm install
 - From the 04-agentcore-runtime project root, run:
 agentcore build
 
-- Let's inspect the CF template
+- Let's inspect the CF template:
+- Look for the generated template JSON file. The filename can vary 
+  with the project configuration.
+Example:
 agentcore\cdk\cdk.out\AgentCore-AIOpsAgent-default.template.json
 
 - Verify the AWS CLI environment
