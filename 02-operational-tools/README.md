@@ -1,4 +1,6 @@
-# Success Criteria
+# Lab 02 — Operational Tools
+
+## Success Criteria
 
 | Check                                                                               | Status |
 | ----------------------------------------------------------------------------------- | :----: |
