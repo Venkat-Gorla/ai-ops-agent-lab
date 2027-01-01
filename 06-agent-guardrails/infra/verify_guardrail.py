@@ -4,7 +4,7 @@ uv run infra/verify_guardrail.py
 
 import boto3
 
-GUARDRAIL_ID = "yc1zk4r0eect"
+GUARDRAIL_ID = "byv2oc88ot14"
 GUARDRAIL_VERSION = "DRAFT"
 
 TEST_CASES = [

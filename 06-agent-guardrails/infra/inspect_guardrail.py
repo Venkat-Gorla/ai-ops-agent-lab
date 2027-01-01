@@ -5,7 +5,7 @@ uv run infra/inspect_guardrail.py
 from pprint import pprint
 import boto3
 
-GUARDRAIL_ID = "yc1zk4r0eect"
+GUARDRAIL_ID = "byv2oc88ot14"
 GUARDRAIL_VERSION = "DRAFT"
 
 

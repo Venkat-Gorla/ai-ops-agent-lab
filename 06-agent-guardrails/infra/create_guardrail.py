@@ -54,6 +54,8 @@ def main() -> None:
                 {
                     "type": pii_type,
                     "action": "ANONYMIZE",
+                    "inputAction": "ANONYMIZE",
+                    "outputAction": "ANONYMIZE",
                     "inputEnabled": True,
                     "outputEnabled": True,
                 }
