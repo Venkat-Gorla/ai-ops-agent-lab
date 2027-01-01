@@ -5,6 +5,10 @@ description = "Explore managed AWS guardrails for Strands agents"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "agent-core",
     "boto3>=1.45.11",
     "strands-agents>=1.72.0",
 ]
+
+[tool.uv.sources]
+agent-core = { path = "../core", editable = true }

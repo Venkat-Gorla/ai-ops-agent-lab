@@ -13,15 +13,22 @@ name = "06-agent-guardrails"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "agent-core" },
     { name = "boto3" },
     { name = "strands-agents" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "agent-core", editable = "../core" },
     { name = "boto3", specifier = ">=1.45.11" },
     { name = "strands-agents", specifier = ">=1.72.0" },
 ]
+
+[[package]]
+name = "agent-core"
+version = "0.1.0"
+source = { editable = "../core" }
 
 [[package]]
 name = "annotated-types"
