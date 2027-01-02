@@ -1,0 +1,9 @@
+[project]
+name = "07-mcp-fundamentals"
+version = "0.1.0"
+description = "Hands-on exploration of Model Context Protocol (MCP)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.4.1",
+]
