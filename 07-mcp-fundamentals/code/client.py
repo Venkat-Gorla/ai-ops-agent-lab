@@ -6,6 +6,14 @@ import asyncio
 from mcp import Client, StdioServerParameters
 
 
+def print_available_tools(tools):
+    print("Available tools:")
+    for tool in tools.tools:
+        print(f"\nName: {tool.name}")
+        print(f"Description: {tool.description}")
+        print(f"Input schema: {tool.input_schema}")
+
+
 async def main() -> None:
     server = StdioServerParameters(
         command="uv",
@@ -15,12 +23,7 @@ async def main() -> None:
     async with Client(server) as client:
         # Discover available tools
         tools = await client.list_tools()
-
-        print("Available tools:")
-        for tool in tools.tools:
-            print(f"\nName: {tool.name}")
-            print(f"Description: {tool.description}")
-            print(f"Input schema: {tool.input_schema}")
+        print_available_tools(tools)
 
         result = await client.call_tool(
             "get_service_status",
